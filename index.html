@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indie Launch Radar 2026 — 独立开发与出海产品免费推广目录直链雷达</title>
+  <meta name="description" content="2026 独立开发与出海产品推广目录直链总库（175 站实测验活，含前 15 条免费试看与避坑情报）。" />
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #DCE3EE;
+      --accent: #1D4ED8;
+      --accent-dark: #1E3A8A;
+      --accent-soft: #EFF6FF;
+      --ok-bg: #ECFDF5;
+      --ok-ink: #065F46;
+      --warn-bg: #FFFBEB;
+      --warn-ink: #92400E;
+      --sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .top-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .stats-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .alert-strip {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #7C2D12;
+      margin-bottom: 24px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-bar input, .filter-bar select {
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 13.5px;
+      background: #fff;
+      font-family: var(--sans);
+    }
+    .filter-bar input { min-width: 240px; flex: 1 1 240px; }
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    thead th {
+      background: var(--bg);
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid #EEF2F7;
+      vertical-align: top;
+    }
+    .mono { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-cat { background: var(--accent-soft); color: var(--accent); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-ink); font-family: var(--mono); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-ink); font-family: var(--mono); }
+    .link-sm {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .link-sm-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .locked-section {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .blur-text {
+      filter: blur(4px);
+      user-select: none;
+      color: #64748B;
+    }
+    .unlock-overlay {
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, #FFFFFF 38%);
+      padding: 32px 28px 36px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+      text-align: left;
+    }
+    .price-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .price-card.featured {
+      background: #EFF6FF;
+      border: 2px solid var(--accent);
+    }
+    .price-tag {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .price-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .price-card li { margin-bottom: 5px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark">IR</span>
+        <span>Indie Launch Radar 2026</span>
+      </div>
+      <div class="top-badges">
+        <span class="badge">VERIFIED 2026-12-06</span>
+        <span class="badge">HTTP 2xx PASS 96.0%</span>
+        <span class="badge">175 DIRECTORIES + 85 REMOTE COMPANIES</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">FREE PREVIEW · TOP 15 / 175 VERIFIED</span>
+        <h1>2026 独立开发与出海产品免费推广目录/导航站直链雷达</h1>
+        <p class="lead">
+          拒绝搬运几年前一半 404 的过期清单。我们用 Python 并发请求逐条实测了 594 个候选平台，剔除停放域名、失效链接与劫持水站，沉淀出 <strong>175 个</strong> 实测可用的 Launchpad、AI 目录、SaaS 目录、社区、Newsletter 与竞品对比站。以下免费开放跨 8 大分类的精选前 15 条全字段试看。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#free-preview">查看前 15 条免费试看</a>
+          <a class="btn" href="#unlock-full">解锁完整 175 站 + 离线看板</a>
+        </div>
+      </div>
+      <div class="stats-panel">
+        <div class="stat">
+          <div class="stat-num">175</div>
+          <div class="stat-label">实测收录推广/导航站点</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">96.0%</div>
+          <div class="stat-label">Python HTTP 2xx 直连率</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8 大类</div>
+          <div class="stat-label">Launchpad / AI / Newsletter 等</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">85 家</div>
+          <div class="stat-label">配套全球/APAC 全远程公司库</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert-strip">
+      <strong>2026 一手实测避坑示例：</strong>
+      老名单普遍还在写的 Futurepedia 自助提交页 <code>/submit-tool</code>，2026 年被 HubSpot 收购后实测已返回 <strong>HTTP 404</strong>（仅保留已有工具更新入口 <code>/update-a-tool</code>）。完整库已把此类 2026 最新失效与反链要求全部标清。
+    </div>
+
+    <section id="free-preview">
+      <div class="section-head">
+        <div>
+          <h2>前 15 条跨分类免费试看（2026-12-06 实测）</h2>
+        </div>
+        <span class="badge">展示 15 / 175 条 · 支持即时检索</span>
+      </div>
+
+      <div class="filter-bar">
+        <input id="previewSearch" type="search" placeholder="试看区筛选（如：免费、DoFollow、AI、Newsletter）..." />
+        <select id="previewCat">
+          <option value="ALL">全部试看分类</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>站点名称</th>
+                <th>分类标签</th>
+                <th>收费/审核模式</th>
+                <th>实测状态码</th>
+                <th>中文一句话攻略</th>
+                <th>直达入口</th>
+              </tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="unlock-full" class="locked-section">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>站点名称（已锁定）</th>
+              <th>分类标签</th>
+              <th>审核模式（已锁定）</th>
+              <th>实测状态码</th>
+              <th>完整攻略与提交直链（剩余 160 条）</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="locked-row">
+          <td class="mono">#16</td>
+          <td><span class="blur-text">Pee ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费发布</span></td>
+          <td><span class="pill pill-ok">HTTP 403</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+
+        <tr class="locked-row">
+          <td class="mono">#17</td>
+          <td><span class="blur-text">Smo ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费排队 + 付费加速</span></td>
+          <td><span class="pill pill-ok">HTTP 200</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+
+        <tr class="locked-row">
+          <td class="mono">#18</td>
+          <td><span class="blur-text">Lau ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费排队 + 付费直通</span></td>
+          <td><span class="pill pill-ok">HTTP 200</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+
+        <tr class="locked-row">
+          <td class="mono">#19</td>
+          <td><span class="blur-text">Tin ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费发布 + 付费加推</span></td>
+          <td><span class="pill pill-ok">HTTP 200</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+
+        <tr class="locked-row">
+          <td class="mono">#20</td>
+          <td><span class="blur-text">Mic ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费基础发布 + 付费 Pro 加速</span></td>
+          <td><span class="pill pill-ok">HTTP 200</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+
+        <tr class="locked-row">
+          <td class="mono">#21</td>
+          <td><span class="blur-text">Pee ••••••</span></td>
+          <td><span class="pill pill-cat">Launchpad</span></td>
+          <td><span class="blur-text">免费基础 + 付费加速</span></td>
+          <td><span class="pill pill-ok">HTTP 200</span></td>
+          <td><span class="blur-text">完整提交直链、DR 权重与中文实操攻略已锁定</span></td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </div>
+      <div class="unlock-overlay">
+        <h2>解锁完整 175 条推广目录 + 离线单文件 HTML 看板 + UTF-8 BOM CSV</h2>
+        <p style="color:var(--muted);max-width:68ch;margin:8px auto 0;">
+          完整版交付 <strong>Excel 防乱码 UTF-8 BOM CSV</strong>、<strong>Markdown 详表</strong> 与 <strong>离线可筛选一键导出 HTML 看板</strong>；还可优惠打包获取《2026 支持全球/亚太全远程科技公司官方直投名录》（85 家 100% 招聘页 HTTP 200）。
+        </p>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="mono">SINGLE DB · 01</div>
+            <h3 style="margin:4px 0;">出海推广目录直链总库</h3>
+            <div class="price-tag">¥29.9</div>
+            <ul>
+              <li>175 个实测海外推广站全字段直链</li>
+              <li>覆盖 8 大类冷启动/外链/Newsletter 渠道</li>
+              <li>含单文件离线 HTML 筛选导出看板 + Excel CSV</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="mono">SINGLE DB · 02</div>
+            <h3 style="margin:4px 0;">全球/APAC 全远程公司直投库</h3>
+            <div class="price-tag">¥39.0</div>
+            <ul>
+              <li>85 家全球及亚太友好远程科技公司</li>
+              <li>直达官方 /careers 与 Greenhouse/Ashby</li>
+              <li>含 16 家实时在招职位数 + 中文投递建议</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="mono" style="color:var(--accent);font-weight:700;">BUNDLE DEAL · 推荐</div>
+            <h3 style="margin:4px 0;">独立出海 + 全球远程双库合集</h3>
+            <div class="price-tag" style="color:var(--accent);">¥59.0</div>
+            <ul>
+              <li>同时解锁两套完整数据库（共 260 条实测记录）</li>
+              <li>交付双套离线 HTML 看板 + Excel CSV + MD</li>
+              <li>一次配齐独立产品冷启动与跨境远程求职地图</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top:22px;font-size:13.5px;color:var(--muted);">
+          获取方式：在闲鱼搜索<strong>「2026独立开发出海推广目录直链库175站」</strong>或小红书私信回复<strong>「出海目录 / 全远程」</strong>获取完整加密交付包与解压密钥。
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script id="preview-data" type="application/json">[{"id": 1, "name": "Product Hunt", "url": "https://www.producthunt.com/", "submit_url": "https://www.producthunt.com/posts/new", "category": "Launchpad", "pricing_mode": "免费发布（支持付费推广位）", "requirements": "需注册账号并预热账号权重；准备 60 字标语、高清图标、首图/演示视频及 Hunter/Maker 介绍", "strategy_zh": "出海第一必冲阵地；选美西周二至周四 00:01 PST 上线，提前 2 周准备评论互动与海外种子用户支持。", "domain_rating": 92, "http_status": 403, "submit_http_status": 403, "is_live": false, "status_note": "HTTP 403 WAF 拦截自动探测（需浏览器人工访问，头部权威平台保留）", "verified_at": "2026-12-06"}, {"id": 2, "name": "Uneed", "url": "https://www.uneed.best/", "submit_url": "https://www.uneed.best/submit-a-tool", "category": "Launchpad", "pricing_mode": "免费排队 + 付费加急 ($19-$40)", "requirements": "需注册账号；免费队列排期较长，付费可跳过排队直接指定发布日并附带外链与周报曝光", "strategy_zh": "独立 SaaS 口碑极佳的每日发射台，转化率和 DoFollow 外链权重都很稳，预算有限可提前一个月抢免费坑位。", "domain_rating": 77, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 3, "name": "BetaList", "url": "https://betalist.com/", "submit_url": "https://betalist.com/submissions/new", "category": "Launchpad", "pricing_mode": "免费慢队列 / 付费加速 (~$39)", "requirements": "仅接收早期、未正式大推或处于 Beta 阶段的新产品；需提供清晰落地页与邮箱候补表单", "strategy_zh": "非常适合 MVP 冷启动收集首批早期尝鲜邮箱用户；免费审核通常需等待 1-2 个月，付费未入选可退。", "domain_rating": 77, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 4, "name": "Fazier", "url": "https://fazier.com/", "submit_url": "https://fazier.com/submit", "category": "Launchpad", "pricing_mode": "免费（需加徽章反链）+ 付费免徽章", "requirements": "需登录；免费方案要求在官网放置 Fazier 徽章回链，或选择轻量付费免反链并获得首页排期", "strategy_zh": "竞争比 Product Hunt 小得多的新兴日榜发射台，独立开发者和 AI 小工具很容易冲进当日 Top 3 拿高权重反链。", "domain_rating": 85, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 5, "name": "Twelve Tools", "url": "https://twelve.tools/", "submit_url": "https://twelve.tools/submit", "category": "Launchpad", "pricing_mode": "免费（需加反链）+ 付费置顶", "requirements": "72 小时内人工审核；官网明确要求添加回链才可享受免费 $0 永久收录并获 1 条 DoFollow 外链", "strategy_zh": "DR 84 的高权重冷启动目录，只要在页脚加上要求的小徽章就能低成本拿高质量 DoFollow 外链。", "domain_rating": 84, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 38, "name": "Future Tools", "url": "https://futuretools.io/", "submit_url": "https://futuretools.io/submit-a-tool", "category": "AI Directory", "pricing_mode": "免费审核", "requirements": "由知名 AI 博主 Matt Wolfe 运营，提供公开免费提交表单；需经过人工筛选是否足够惊艳", "strategy_zh": "少有的高流量仍保留公开免费通道的头部 AI 目录，务必用英文把真实使用场景写透，被选中能进周报爆量。", "domain_rating": 70, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 39, "name": "Futurepedia", "url": "https://www.futurepedia.io/", "submit_url": "https://www.futurepedia.io/update-a-tool", "category": "AI Directory", "pricing_mode": "2026已关停自助提交（仅编辑收录/更新）", "requirements": "实测原 /submit-tool 已 404（被 HubSpot 收购后关闭公开自助提交）；仅保留已有工具更新入口 /update-a-tool", "strategy_zh": "重要避坑情报：2026 年别再找外包代投 Futurepedia 死链，新工具只能通过媒体公关或 HubSpot 生态合作触达。", "domain_rating": 79, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 37, "name": "There's An AI For That", "url": "https://theresanaiforthat.com/", "submit_url": "https://theresanaiforthat.com/launch/", "category": "AI Directory", "pricing_mode": "付费收录为主 (~$49起) + 周报合作", "requirements": "全球最大任务检索型 AI 导航，目前提交已转为付费排期/认证模式；首页受 WAF 保护，/launch/ 直连可访", "strategy_zh": "AI 工具出海流量天花板级导航站，精准搜索任务词转化极高；免费通道基本关闭，有商业化营收后再考虑投放。", "domain_rating": 77, "http_status": 403, "submit_http_status": 200, "is_live": true, "status_note": "提交页 HTTP 200 直连可用（官网首页受 WAF 保护）", "verified_at": "2026-12-06"}, {"id": 85, "name": "Hacker News (Show HN)", "url": "https://news.ycombinator.com/", "submit_url": "https://news.ycombinator.com/submit", "category": "Community \u0026 Forum", "pricing_mode": "完全免费（高门槛社区审核）", "requirements": "需登录账号；标题以 `Show HN: ` 开头，必须是可直接使用或可运行的真实软件/开源项目，严禁纯营销软文", "strategy_zh": "技术类、开发者工具与硬核 AI 产品的免费核弹级入口；别用营销口吻，用工程师自述“我为何造它以及技术细节”极易上首页。", "domain_rating": 91, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 86, "name": "DEV Community", "url": "https://dev.to/", "submit_url": "https://dev.to/new", "category": "Community \u0026 Forum", "pricing_mode": "完全免费", "requirements": "需注册账号；建议发布深度技术复盘或《我如何用 X 做出 Y》实战文章并在文末附产品链接", "strategy_zh": "DR 91 超高权重开发者社区，配合 `#showdev` 或 `#opensource` 标签发一篇长文往往能带来持续半年以上的长尾搜索流量。", "domain_rating": 91, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 102, "name": "Console.dev", "url": "https://console.dev/", "submit_url": "https://console.dev/about", "category": "Newsletter", "pricing_mode": "纯免费编辑评测（无付费买榜）", "requirements": "专注早期/Alpha/Beta 开发者工具的极客周报；每周精选 2-3 款工具，提交需发邮件至 hello@console.dev", "strategy_zh": "海外工程师含金量极高的口碑周报！切忌群发公关稿，直给技术架构亮点与测试体验账号，中选一次能来几千高纯度 dev 用户。", "domain_rating": "", "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 100, "name": "The Rundown AI (Supertools)", "url": "https://www.therundown.ai/", "submit_url": "https://www.therundown.ai/submit", "category": "Newsletter", "pricing_mode": "免费提交候选 + 付费赞助广告", "requirements": "全球超 350 万订阅者的头部 AI 日报，通过 Supertools 公开免费提交进入编辑选品池", "strategy_zh": "即使没预算买天价 Newsletter 赞助，也一定要先免费提交进 Supertools 数据库，编辑每天都会从里面挑新奇工具。", "domain_rating": 55, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 108, "name": "DevHunt", "url": "https://devhunt.org/", "submit_url": "https://devhunt.org/account/tools/new", "category": "Developer \u0026 Open Source", "pricing_mode": "免费周榜发布 + 付费加推", "requirements": "需登录；明确限定只收面向开发者的工具、API、CLI、SDK 或 AI 编程辅助产品", "strategy_zh": "开发工具出海必发站！周榜竞争纯度高（都是程序员买家），DR 71 外链权重也很给力。", "domain_rating": 71, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 121, "name": "SaaSHub", "url": "https://www.saashub.com/", "submit_url": "https://www.saashub.com/services/submit", "category": "Alternatives \u0026 Comparison", "pricing_mode": "免费审核 + 付费月推 ($99)", "requirements": "需注册账号；支持补充竞品对比关系（Alternatives）与软件特性标签", "strategy_zh": "DR 81 且月访 160 万，在 Google 搜索“XX alternatives”时排名仅次于 AlternativeTo，免费提交必占坑！", "domain_rating": 81, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}, {"id": 122, "name": "Alternative.me", "url": "https://alternative.me/", "submit_url": "https://alternative.me/how-to/submit-software/", "category": "Alternatives \u0026 Comparison", "pricing_mode": "免费审核", "requirements": "需注册账号并按照提交指南登记软件官网、截图与替代软件名单", "strategy_zh": "月访问量 200 万级别的超大型软件替代词导航站，完全免费提交，性价比拉满。", "domain_rating": 77, "http_status": 200, "submit_http_status": 200, "is_live": true, "status_note": "官网与提交页双双 HTTP 200/200 直连可用", "verified_at": "2026-12-06"}]</script>
+  <script>
+    (function () {
+      const rows = JSON.parse(document.getElementById('preview-data').textContent);
+      const tbody = document.getElementById('previewBody');
+      const search = document.getElementById('previewSearch');
+      const catSel = document.getElementById('previewCat');
+
+      function esc(v) {
+        return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+      function safeHref(u) {
+        try {
+          const p = new URL(String(u || ''));
+          return (p.protocol === 'http:' || p.protocol === 'https:') ? u : '';
+        } catch (_e) { return ''; }
+      }
+
+      const cats = Array.from(new Set(rows.map(r => r.category)));
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+
+      function render() {
+        const q = (search.value || '').trim().toLowerCase();
+        const c = catSel.value;
+        const filtered = rows.filter(r => {
+          if (c !== 'ALL' && r.category !== c) return false;
+          if (!q) return true;
+          const hay = [r.name, r.category, r.pricing_mode, r.requirements, r.strategy_zh].join(' ').toLowerCase();
+          return q.split(/\s+/).every(t => hay.includes(t));
+        });
+        tbody.innerHTML = filtered.map((r, i) => {
+          const sub = safeHref(r.submit_url);
+          const home = safeHref(r.url);
+          const badgeCls = r.is_live ? 'pill-ok' : 'pill-warn';
+          return '<tr>'
+            + '<td class="mono">' + (i + 1) + '</td>'
+            + '<td><strong>' + esc(r.name) + '</strong><div class="mono">' + esc(r.url) + '</div></td>'
+            + '<td><span class="pill pill-cat">' + esc(r.category) + '</span>' + (r.domain_rating ? '<div class="mono">DR ' + esc(r.domain_rating) + '</div>' : '') + '</td>'
+            + '<td>' + esc(r.pricing_mode) + '<div class="mono">' + esc(r.requirements) + '</div></td>'
+            + '<td><span class="pill ' + badgeCls + '">HTTP ' + esc(r.http_status) + '</span></td>'
+            + '<td style="max-width:340px;">' + esc(r.strategy_zh) + '</td>'
+            + '<td>' + (sub ? '<a class="link-sm link-sm-primary" href="' + esc(sub) + '" target="_blank" rel="noopener noreferrer">提交入口</a>' : '') + (home ? '<a class="link-sm" href="' + esc(home) + '" target="_blank" rel="noopener noreferrer">官网</a>' : '') + '</td>'
+            + '</tr>';
+        }).join('');
+      }
+
+      search.addEventListener('input', render);
+      catSel.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
